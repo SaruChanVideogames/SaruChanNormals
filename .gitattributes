@@ -1,0 +1,12 @@
+# Normalize line endings
+* text=auto eol=lf
+*.png binary
+
+# Release archives (and the Asset Library download) only contain addons/
+/.gitattributes export-ignore
+/.gitignore export-ignore
+/README.md export-ignore
+/LICENSE export-ignore
+/project.godot export-ignore
+/demo export-ignore
+/test export-ignore

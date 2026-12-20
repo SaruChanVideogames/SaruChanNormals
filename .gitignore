@@ -1,0 +1,6 @@
+# Godot cache, regenerated when the project is opened
+.godot/
+# Output of the headless checks in test/
+test/out/
+# macOS Finder files
+.DS_Store
