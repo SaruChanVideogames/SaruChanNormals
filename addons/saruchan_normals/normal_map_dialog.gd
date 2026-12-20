@@ -16,6 +16,8 @@ const SIDEBAR_WIDTH: float = 270.0
 const PREVIEW_DELAY: float = 0.12
 ## Darkness applied to the preview so the light stands out.
 const AMBIENT_COLOR: Color = Color(0.28, 0.28, 0.34)
+## Page where people can support the addon.
+const SUPPORT_URL: String = "https://buymeacoffee.com/TeiBrito"
 ## Size in pixels of the radial light texture.
 const LIGHT_TEXTURE_SIZE: int = 256
 
@@ -48,7 +50,7 @@ var _status_label: Label
 
 
 func _ready() -> void:
-	title = "Pixel Normals"
+	title = "SaruChanNormals"
 	ok_button_text = "Generate"
 	confirmed.connect(_on_confirmed)
 	canceled.connect(queue_free)
@@ -59,13 +61,13 @@ func setup(source_path: String) -> bool:
 	_source_path = source_path
 	_source_image = Image.load_from_file(ProjectSettings.globalize_path(source_path))
 	if _source_image == null or _source_image.is_empty():
-		push_error("Pixel Normals: could not read %s." % source_path)
+		push_error("SaruChanNormals: could not read %s." % source_path)
 		return false
 	_source_image.convert(Image.FORMAT_RGBA8)
 	_settings = Exporter.load_settings(source_path)
 	if not Exporter.has_settings(source_path):
 		_settings.hframes = _guess_hframes(_source_image.get_size())
-	title = "Pixel Normals: %s" % source_path.get_file()
+	title = "SaruChanNormals: %s" % source_path.get_file()
 
 	_diffuse_texture = ImageTexture.create_from_image(_source_image)
 	_canvas_texture = CanvasTexture.new()
@@ -174,6 +176,12 @@ func _build_sidebar(sidebar: VBoxContainer) -> void:
 	_status_label.add_theme_color_override("font_color",
 			EditorInterface.get_editor_theme().get_color("font_placeholder_color", "Editor"))
 	sidebar.add_child(_status_label)
+
+	var support := LinkButton.new()
+	support.text = "☕ Buy me a coffee"
+	support.tooltip_text = "SaruChanNormals is free. If it helps you, you can support it here.\n" + SUPPORT_URL
+	support.uri = SUPPORT_URL
+	sidebar.add_child(support)
 
 
 func _build_preview() -> void:
@@ -342,5 +350,5 @@ func _on_confirmed() -> void:
 		var saved: String = Exporter.get_normal_path(_source_path)
 		if _settings.create_canvas:
 			saved += " and " + Exporter.get_canvas_path(_source_path)
-		print("Pixel Normals: saved %s." % saved)
+		print("SaruChanNormals: saved %s." % saved)
 	queue_free()

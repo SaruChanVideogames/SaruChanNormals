@@ -1,5 +1,5 @@
 @tool
-@icon("res://addons/pixel_normals/icon.svg")
+@icon("res://addons/saruchan_normals/icon.svg")
 class_name NormalMap3D
 extends Node
 ## Lights its parent [Sprite3D] or [AnimatedSprite3D] with normal maps, so a flat pixel art sprite
@@ -7,7 +7,7 @@ extends Node
 ##
 ## Add it as a child of the sprite. For every texture the sprite draws (a sheet, an [AtlasTexture]'s
 ## atlas or a single image) it looks for the normal map next to it: [code]hero.png[/code] →
-## [code]hero_n.png[/code] (suffix in Project Settings › Pixel Normals). Textures without one are lit
+## [code]hero_n.png[/code] (suffix in Project Settings › Saruchan Normals). Textures without one are lit
 ## flat. Flipping, billboard mode, modulate and [member SpriteBase3D.shaded] are followed.
 ##
 ## In the editor the material is applied straight to the renderer, so nothing is saved into the scene,
@@ -18,9 +18,9 @@ extends Node
 
 
 ## Project settings of the addon.
-const Config := preload("res://addons/pixel_normals/runtime/pixel_normals_config.gd")
+const Config := preload("res://addons/saruchan_normals/runtime/saruchan_normals_config.gd")
 ## Shader used for the lit sprite.
-const SHADER: Shader = preload("res://addons/pixel_normals/runtime/normal_sprite_3d.gdshader")
+const SHADER: Shader = preload("res://addons/saruchan_normals/runtime/normal_sprite_3d.gdshader")
 ## Editor only: seconds between normal map look-ups (to catch new or regenerated files).
 const EDITOR_REFRESH: float = 1.0
 

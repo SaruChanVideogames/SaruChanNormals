@@ -1,4 +1,13 @@
-# Pixel Normals
+<p align="center">
+  <img src="https://raw.githubusercontent.com/SaruChanVideogames/SaruChanNormals/main/media/saruchan_logo.png" width="128" alt="SaruChanVideogames logo">
+</p>
+
+<h1 align="center">SaruChanNormals</h1>
+
+<p align="center">
+  A Godot addon by <b>SaruChanVideogames</b><br><br>
+  <a href="https://buymeacoffee.com/TeiBrito"><img src="https://img.shields.io/badge/Buy%20me%20a%20coffee-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black" alt="Buy Me a Coffee"></a>
+</p>
 
 Normal maps for pixel art, made inside Godot. Right-click a sprite sheet, tweak the bevel while a light follows your mouse, and get a pixel-exact normal map next to it. Then light your sprites with it in 2D or 3D.
 
@@ -6,8 +15,8 @@ Normal maps for pixel art, made inside Godot. Right-click a sprite sheet, tweak 
 
 ## Install
 
-1. Copy `addons/pixel_normals` into your project's `addons` folder.
-2. *Project › Project Settings › Plugins*: enable **Pixel Normals**.
+1. Copy `addons/saruchan_normals` into your project's `addons` folder.
+2. *Project › Project Settings › Plugins*: enable **SaruChanNormals**.
 
 ## Make a normal map
 
@@ -49,7 +58,7 @@ It follows the sprite's `flip_h`, `flip_v`, billboard mode, `modulate` and `shad
 
 ## Project settings
 
-*Project Settings › Pixel Normals* (turn on *Advanced Settings* if you don't see it):
+*Project Settings › Saruchan Normals* (turn on *Advanced Settings* if you don't see it):
 
 | Setting | Default |
 |---|---|
@@ -65,13 +74,17 @@ The outline of each frame is turned into a height map: a bevel that rises from t
 
 The repository's `demo` folder (not part of the addon download) has a 2D scene and a 3D scene with procedural art. Open the repository as a Godot project and run it.
 
+## Support
+
+SaruChanNormals is free and MIT licensed. If it saves you time, you can buy me a coffee: https://buymeacoffee.com/TeiBrito ☕
+
 ## License
 
 MIT, see `LICENSE`.
 
 ## Development
 
-This repository is a Godot project: `addons/pixel_normals` is the addon, `demo` the demo scenes and `test` some headless checks of the generator:
+This repository is a Godot project: `addons/saruchan_normals` is the addon, `demo` the demo scenes and `test` some headless checks of the generator:
 
 ```bash
 godot --headless --path . --script res://test/render_test.gd

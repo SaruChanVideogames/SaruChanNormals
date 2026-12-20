@@ -14,8 +14,8 @@ const ZOOM: int = 6
 
 
 func _init() -> void:
-	var Generator: GDScript = load("res://addons/pixel_normals/normal_generator.gd")
-	var Settings: GDScript = load("res://addons/pixel_normals/normal_settings.gd")
+	var Generator: GDScript = load("res://addons/saruchan_normals/normal_generator.gd")
+	var Settings: GDScript = load("res://addons/saruchan_normals/normal_settings.gd")
 	var settings: RefCounted = Settings.new()
 	settings.hframes = FRAMES
 

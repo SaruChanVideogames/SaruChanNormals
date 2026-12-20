@@ -1,16 +1,16 @@
 @tool
-class_name PixelNormalsConfig
+class_name SaruChanNormalsConfig
 extends RefCounted
-## Project settings of the Pixel Normals addon (Project Settings › Pixel Normals).
+## Project settings of the SaruChanNormals addon (Project Settings › Saruchan Normals).
 ## Safe to use in exported games: no editor-only API here.
 
 
 ## Setting: suffix added to a sprite sheet's name to find its normal map.
-const SUFFIX_KEY: String = "pixel_normals/general/normal_map_suffix"
+const SUFFIX_KEY: String = "saruchan_normals/general/normal_map_suffix"
 ## Setting: force lossless import (no mipmaps, no VRAM compression) on generated normal maps.
-const FORCE_LOSSLESS_KEY: String = "pixel_normals/import/force_lossless"
+const FORCE_LOSSLESS_KEY: String = "saruchan_normals/import/force_lossless"
 ## Setting: new sheets also get a CanvasTexture (diffuse + normal) for 2D nodes.
-const CANVAS_DEFAULT_KEY: String = "pixel_normals/output/create_canvas_texture_by_default"
+const CANVAS_DEFAULT_KEY: String = "saruchan_normals/output/create_canvas_texture_by_default"
 
 ## Default normal map suffix: "hero.png" → "hero_n.png".
 const DEFAULT_SUFFIX: String = "_n"

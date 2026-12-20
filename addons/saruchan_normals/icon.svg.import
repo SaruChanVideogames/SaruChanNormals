@@ -10,7 +10,7 @@ metadata={
 
 [deps]
 
-source_file="res://addons/pixel_normals/icon.svg"
+source_file="res://addons/saruchan_normals/icon.svg"
 dest_files=["res://.godot/imported/icon.svg-0d9ad7a979bb2e4300e5c774237450fd.ctex"]
 
 [params]

@@ -1,12 +1,12 @@
 @tool
 extends EditorPlugin
 ## Registers the "Generate Normal Map" entry in the FileSystem context menu and the addon's
-## project settings (Project Settings › Pixel Normals; enable "Advanced Settings" if hidden).
+## project settings (Project Settings › Saruchan Normals; enable "Advanced Settings" if hidden).
 
 
 const ContextMenu := preload("normal_context_menu.gd")
 ## Project settings of the addon (preloaded: the class name may not be registered yet on first enable).
-const Config := preload("runtime/pixel_normals_config.gd")
+const Config := preload("runtime/saruchan_normals_config.gd")
 
 ## Context menu plugin added to the FileSystem dock.
 var _context_menu: EditorContextMenuPlugin

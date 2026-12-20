@@ -7,7 +7,7 @@ extends RefCounted
 
 const Settings := preload("normal_settings.gd")
 ## Project settings of the addon (preloaded: the class name may not be registered yet on first enable).
-const Config := preload("runtime/pixel_normals_config.gd")
+const Config := preload("runtime/saruchan_normals_config.gd")
 
 ## Suffix of the generated CanvasTexture.
 const CANVAS_SUFFIX: String = "_canvas"
@@ -57,7 +57,7 @@ static func load_settings(source_path: String) -> Settings:
 	if data is Dictionary:
 		settings.apply_dict(data)
 	else:
-		push_warning("Pixel Normals: could not parse %s, using defaults." % path)
+		push_warning("SaruChanNormals: could not parse %s, using defaults." % path)
 	return settings
 
 
@@ -67,12 +67,12 @@ static func export_all(source_path: String, normal: Image, settings: Settings) -
 	var normal_path: String = get_normal_path(source_path)
 	var err: Error = normal.save_png(ProjectSettings.globalize_path(normal_path))
 	if err != OK:
-		push_error("Pixel Normals: could not save %s (%s)." % [normal_path, error_string(err)])
+		push_error("SaruChanNormals: could not save %s (%s)." % [normal_path, error_string(err)])
 		return err
 
 	var file := FileAccess.open(get_settings_path(source_path), FileAccess.WRITE)
 	if file == null:
-		push_warning("Pixel Normals: could not save settings (%s)." % error_string(FileAccess.get_open_error()))
+		push_warning("SaruChanNormals: could not save settings (%s)." % error_string(FileAccess.get_open_error()))
 	else:
 		file.store_string(JSON.stringify(settings.to_dict(), "\t"))
 		file.close()
@@ -102,7 +102,7 @@ static func _write_import_params(path: String) -> void:
 		config.set_value("params", key, IMPORT_PARAMS[key])
 	var err: Error = config.save(import_path)
 	if err != OK:
-		push_warning("Pixel Normals: could not write %s (%s)." % [import_path, error_string(err)])
+		push_warning("SaruChanNormals: could not write %s (%s)." % [import_path, error_string(err)])
 
 
 ## Creates or updates the CanvasTexture so existing references to it keep working.
@@ -110,7 +110,7 @@ static func _save_canvas_texture(source_path: String) -> Error:
 	var diffuse := load(source_path) as Texture2D
 	var normal := load(get_normal_path(source_path)) as Texture2D
 	if diffuse == null or normal == null:
-		push_error("Pixel Normals: textures not imported yet; CanvasTexture not created.")
+		push_error("SaruChanNormals: textures not imported yet; CanvasTexture not created.")
 		return ERR_CANT_ACQUIRE_RESOURCE
 
 	var canvas_path: String = get_canvas_path(source_path)
@@ -125,7 +125,7 @@ static func _save_canvas_texture(source_path: String) -> Error:
 
 	var err: Error = ResourceSaver.save(canvas, canvas_path)
 	if err != OK:
-		push_error("Pixel Normals: could not save %s (%s)." % [canvas_path, error_string(err)])
+		push_error("SaruChanNormals: could not save %s (%s)." % [canvas_path, error_string(err)])
 		return err
 	EditorInterface.get_resource_filesystem().update_file(canvas_path)
 	return OK

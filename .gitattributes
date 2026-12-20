@@ -9,4 +9,6 @@
 /LICENSE export-ignore
 /project.godot export-ignore
 /demo export-ignore
+/media export-ignore
+/.github export-ignore
 /test export-ignore

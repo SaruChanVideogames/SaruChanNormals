@@ -15,8 +15,8 @@ func _run() -> void:
 
 ## Writes crate.png, gem.png and their normal maps with the addon's generator.
 static func make_all() -> void:
-	var Generator: Script = load("res://addons/pixel_normals/normal_generator.gd")
-	var Settings: Script = load("res://addons/pixel_normals/normal_settings.gd")
+	var Generator: Script = load("res://addons/saruchan_normals/normal_generator.gd")
+	var Settings: Script = load("res://addons/saruchan_normals/normal_settings.gd")
 	var crate: Image = _crate()
 	crate.save_png(DIR + "crate.png")
 	var s = Settings.new()

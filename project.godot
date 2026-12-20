@@ -10,14 +10,14 @@ config_version=5
 
 [application]
 
-config/name="Pixel Normals"
+config/name="SaruChanNormals"
 run/main_scene="res://demo/demo_3d.tscn"
-config/icon="res://addons/pixel_normals/icon.svg"
+config/icon="res://addons/saruchan_normals/icon.svg"
 config/features=PackedStringArray("4.6")
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/pixel_normals/plugin.cfg")
+enabled=PackedStringArray("res://addons/saruchan_normals/plugin.cfg")
 
 [rendering]
 

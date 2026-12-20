@@ -15,8 +15,8 @@ const LIGHT_DIR: Vector3 = Vector3(-0.6, 0.6, 0.55)
 
 
 func _init() -> void:
-	var Generator: GDScript = load("res://addons/pixel_normals/normal_generator.gd")
-	var Settings: GDScript = load("res://addons/pixel_normals/normal_settings.gd")
+	var Generator: GDScript = load("res://addons/saruchan_normals/normal_generator.gd")
+	var Settings: GDScript = load("res://addons/saruchan_normals/normal_settings.gd")
 	var tile: Image = _make_brick_tile()
 	var block: int = TILE * REPEAT
 	var sheet := Image.create_empty(block * 3 + 8, block, false, Image.FORMAT_RGBA8)
