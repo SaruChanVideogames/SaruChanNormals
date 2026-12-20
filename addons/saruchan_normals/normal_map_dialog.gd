@@ -16,6 +16,12 @@ const SIDEBAR_WIDTH: float = 270.0
 const PREVIEW_DELAY: float = 0.12
 ## Darkness applied to the preview so the light stands out.
 const AMBIENT_COLOR: Color = Color(0.28, 0.28, 0.34)
+## Studio logo shown in a corner of the preview.
+const LOGO_PATH: String = "res://addons/saruchan_normals/logo.png"
+## Side of the logo before applying the editor scale.
+const LOGO_SIZE: float = 48.0
+## Gap between the logo and the preview corner before applying the editor scale.
+const LOGO_MARGIN: float = 10.0
 ## Page where people can support the addon.
 const SUPPORT_URL: String = "https://buymeacoffee.com/TeiBrito"
 ## Size in pixels of the radial light texture.
@@ -100,14 +106,37 @@ func _build_ui() -> void:
 	scroll.add_child(sidebar)
 	_build_sidebar(sidebar)
 
+	# The preview and the logo share this area; the logo floats over the top-left corner.
+	var preview_area := Control.new()
+	preview_area.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	preview_area.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	root.add_child(preview_area)
+
 	_viewport_container = SubViewportContainer.new()
 	_viewport_container.stretch = true
-	_viewport_container.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_viewport_container.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_viewport_container.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_viewport_container.gui_input.connect(_on_preview_input)
 	_viewport_container.resized.connect(_fit_sprite)
-	root.add_child(_viewport_container)
+	preview_area.add_child(_viewport_container)
 	_build_preview()
+	_add_logo(preview_area, scale)
+
+
+## Studio logo over the top-left corner of the preview (outside the lit viewport, so the light and the
+## ambient colour don't tint it). It ignores the mouse, so the light still follows the cursor under it.
+func _add_logo(parent: Control, scale: float) -> void:
+	if not ResourceLoader.exists(LOGO_PATH):
+		return
+	var logo := TextureRect.new()
+	logo.texture = load(LOGO_PATH)
+	logo.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	logo.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	logo.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	logo.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	logo.position = Vector2(LOGO_MARGIN, LOGO_MARGIN) * scale
+	logo.size = Vector2(LOGO_SIZE, LOGO_SIZE) * scale
+	logo.modulate.a = 0.9
+	parent.add_child(logo)
 
 
 func _build_sidebar(sidebar: VBoxContainer) -> void:
@@ -319,7 +348,10 @@ func _fit_sprite() -> void:
 		return
 	var area: Vector2 = _viewport_container.size
 	var image_size := Vector2(_source_image.get_size())
-	var zoom: float = minf(area.x / image_size.x, area.y / image_size.y) * 0.95
+	# leave a band above and below the centred sprite so the logo in the corner never covers it
+	var logo_band: float = (LOGO_SIZE + LOGO_MARGIN * 2.0) * EditorInterface.get_editor_scale()
+	var fit := Vector2(area.x, maxf(1.0, area.y - logo_band * 2.0))
+	var zoom: float = minf(fit.x / image_size.x, fit.y / image_size.y) * 0.95
 	if zoom >= 1.0:
 		zoom = floorf(zoom)
 	_sprite.scale = Vector2(zoom, zoom)
